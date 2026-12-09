@@ -29,6 +29,7 @@ latamcasa-design-specs/
 ├── core/              Core UI kit: shadcn/ui components with LatamCasa overrides
 ├── components/        LatamCasa web components, built from core/
 ├── rules/             Cross-cutting rules: naming, layout, icons, copy, accessibility
+├── brand/             Brand assets: logos, logo manifest and usage rules
 └── adr/               Architecture Decision Records: the decision history
 ```
 
@@ -38,6 +39,7 @@ latamcasa-design-specs/
 | `core/` | Core UI Kit | Only what changes from stock shadcn/ui: token mapping, added or removed variants, styling overrides. Everything else follows the shadcn/ui docs. |
 | `components/` | LatamCasa Web Components | Site-specific components: purpose, anatomy, variants, states, the core components and tokens they use, and usage rules. |
 | `rules/` | None | Rules that apply across every layer. |
+| `brand/` | Brand file | Logo files (SVG masters), `logos.json` as the manifest of every approved logo, and `logo-usage.md` with clear space, minimum size, background rules and misuse. |
 | `adr/` | None | Why each decision was made, in numbered records. |
 
 ## The dependency rule
@@ -69,7 +71,7 @@ Token values live in `foundations/`. This README does not repeat them, so it nev
 
 The specs are written for this stack:
 
-- Laravel. Frontend layer to be decided.
+- Next.js
 - Tailwind CSS v4, with tokens declared through `@theme inline`
 - shadcn/ui
 - lucide-react for icons
@@ -79,6 +81,7 @@ The specs are written for this stack:
 - **Language.** Docs and code in English. UI copy in Italian.
 - **Naming.** kebab-case in Figma and file names. PascalCase for components in code. Each component spec lists both names.
 - **Icons.** lucide-react only. No custom icon sets.
+- **Logos.** SVG is the master format. File names follow `latamcasa-[lockup]-[treatment]-on-[background].svg`. Every logo file must have an entry in `brand/logos.json`.
 - **Writing.** Plain English. No emojis.
 
 ## How to change a spec
@@ -98,6 +101,7 @@ Work in progress. The Core UI Kit and the LatamCasa Web Components are still bei
 - [ ] `core/`
 - [ ] `components/`
 - [ ] `rules/`
+- [ ] `brand/`
 - [ ] `adr/` (migration of existing records)
 
 ## Ownership
