@@ -19,7 +19,8 @@ Read only what your task needs, in this order:
 3. **`foundations/`**. The tokens your task uses.
 4. **`core/`**. The core components your task uses.
 5. **`components/`**. The spec of the LatamCasa component you are building or changing.
-6. **`adr/`**. Only when you need to understand why a decision was made, or when two specs seem to conflict.
+6. **`brand/`**. Only when your task places a logo. Read `logo-usage.md` and pick the file from `logos.json`.
+7. **`adr/`**. Only when you need to understand why a decision was made, or when two specs seem to conflict.
 
 Before you write code, list the spec files you read and the tokens and components you plan to use.
 
@@ -68,6 +69,15 @@ foundations  →  core  →  components
 
 - Use lucide icons only. No custom SVGs, no other icon sets.
 - If the right icon does not exist in lucide, stop and ask.
+
+### Logos
+
+- Use only logos listed in `brand/logos.json`. Never reference a logo file that is not in the manifest.
+- Choose the version by background and context, as the manifest and `logo-usage.md` define.
+- Never redraw, recolor, crop, stretch, rotate or add effects (shadows, outlines, gradients) to a logo.
+- Respect the clear space and minimum size in `logo-usage.md`.
+- Every logo needs alt text. Use the alt text defined in the manifest.
+- If no version fits the case, stop and ask.
 
 ### Language
 
@@ -126,6 +136,7 @@ Check each item:
 - [ ] The dependency direction is respected.
 - [ ] Only documented variants, sizes and states are implemented, and all of them are.
 - [ ] Icons are from lucide.
+- [ ] Logos come from `brand/logos.json`, unmodified, with the right version for the background.
 - [ ] UI copy is in Italian and matches the spec.
 - [ ] Keyboard access and focus states work.
 - [ ] Any missing spec or open question is reported, not guessed.
